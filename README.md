@@ -83,3 +83,7 @@ npm test    # check syntaxique sur tous les .js
 ```
 
 Pas encore de suite de tests unitaires — c'est prévu dans la Phase 3.
+
+## Licence
+
+[MIT](LICENSE) © 2026 TOGNON Kadmiel
