@@ -1,7 +1,7 @@
 {
   "name": "backend-portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "API Node.js / Express / MySQL pour le portfolio de Kadmiel Tognon",
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
@@ -17,9 +17,15 @@
     "migrate:baseline": "node scripts/migrate-baseline.js",
     "analytics:backfill-countries": "node scripts/backfill-analytics-countries.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "express",
+    "mysql",
+    "jwt",
+    "api",
+    "portfolio"
+  ],
+  "author": "TOGNON Kadmiel",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",
