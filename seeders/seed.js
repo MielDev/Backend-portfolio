@@ -31,15 +31,11 @@ const seed = async () => {
       name: 'Kadmiel TOGNON',
       title: 'Développeur Web & Mobile Full Stack',
       bio:
-        "Étudiant en Certificat de Spécialisation – Services Numériques aux Organisations (SNO), " +
-        "je finalise actuellement ma formation au Campus Saint-Charles Sainte-Croix au Mans. " +
-        "Passionné par le développement web et mobile, je souhaite intégrer une formation universitaire " +
-        "pour renforcer mes compétences techniques et théoriques. " +
-        "Motivé, rigoureux et doté d'un bon esprit d'équipe, je suis déterminé à approfondir mes " +
-        "connaissances et à développer des solutions numériques utiles et performantes.",
+        "<p>Je suis <strong>Kadmiel Tognon</strong>, développeur web et mobile, titulaire d'un <strong>Certificat de spécialisation Services numériques aux organisations</strong> obtenu en 2026.</p>" +
+        "<p>Je recherche une <strong>alternance en BTS SIO, option SLAM, pour la rentrée de septembre 2027</strong>, afin de consolider mes compétences en développement, en bases de données et en conception d'applications.</p>",
       email: 'kadmieltognon5@gmail.com',
       phone: '+33 7 58 44 01 42',
-      location: '33 Rue des Sables d\'Or, 72100 Le Mans',
+      location: 'Le Mans, France',
       nationality: 'béninoise',
       interests: JSON.stringify(['Roller & patinage', 'Jeux vidéo', 'Veille technologique']),
       social_links: JSON.stringify({
@@ -117,9 +113,9 @@ const seed = async () => {
     const projects = [
       [
         'Épicerie Solidaire Étudiante du Mans — App',
-        "Application web Full-Stack pour la gestion de l'épicerie solidaire étudiante du Mans. Permet aux étudiants bénéficiaires de réserver leurs paniers, à l'équipe de gérer les stocks, les bénévoles et les distributions. Développée pendant mon stage SNO.",
+        "Application web de l'Épicerie Solidaire Étudiante du Mans, développée pendant mon stage du CS SNO. Les étudiants réservent un créneau de passage et paient en ligne. L'équipe gère les créneaux, les rendez-vous, les emails et les statistiques depuis un espace d'administration.",
         null,
-        'https://github.com/MielDev/RESEAU-SOLIDARITE-FRANCE',
+        'https://github.com/MielDev/ES_Backend',
         'https://app.episoletudiantedumans.fr',
         JSON.stringify(['Angular', 'TypeScript', 'Node.js', 'MySQL']),
         'Application Web',
@@ -139,7 +135,7 @@ const seed = async () => {
       ],
       [
         'Épicerie Solidaire — API Backend',
-        "API REST Node.js / Express dédiée à l'app de l'Épicerie Solidaire. Auth JWT, gestion stock, bénévoles, distributions et statistiques admin.",
+        "API REST Node.js / Express dédiée à l'app de l'Épicerie Solidaire : authentification JWT, créneaux, rendez-vous, paiements, emails et statistiques.",
         null,
         'https://github.com/MielDev/ES_Backend',
         null,
@@ -172,13 +168,13 @@ const seed = async () => {
       ],
       [
         'Rencontre Magique — Front',
-        "Front-end d'une plateforme de rencontre événementielle. Interface moderne, animations soignées, formulaires d'inscription.",
+        "Interface d'un service de rencontre et de conversation en ligne : inscription, profils, favoris, messagerie, notifications et achat de jetons. Développée avec Angular 18 et le rendu côté serveur.",
         null,
         'https://github.com/MielDev/rencontre-magique-front',
         null,
-        JSON.stringify(['HTML', 'CSS', 'JavaScript']),
+        JSON.stringify(['Angular', 'TypeScript', 'Angular Material', 'Capacitor']),
         'Application Web',
-        'live',
+        'archive',
         '2026',
       ],
       [
@@ -194,13 +190,13 @@ const seed = async () => {
       ],
       [
         'Send-Mail',
-        "Petite utilitaire web pour envoyer des emails de notification depuis un formulaire de contact. Stack légère HTML/CSS/JS + backend SMTP.",
+        "Petit outil web d'envoi d'emails groupés : import d'une liste de destinataires en PDF, modèle HTML, configuration SMTP et suivi de la progression en temps réel.",
         null,
         'https://github.com/MielDev/send-mail',
         null,
-        JSON.stringify(['HTML', 'JavaScript', 'SMTP']),
+        JSON.stringify(['Node.js', 'Express', 'JavaScript', 'SMTP']),
         'Outil',
-        'live',
+        'archive',
         '2026',
       ],
     ];
@@ -280,7 +276,7 @@ const seed = async () => {
           "Formation Services numériques aux organisations",
           "Conception, développement et accompagnement de solutions numériques en entreprise",
         ]),
-        1,
+        0,
         'edu',
         'fa-solid fa-graduation-cap',
         '#7C3AED',
@@ -400,14 +396,14 @@ const seed = async () => {
     await db.execute(
       'INSERT INTO hero (greeting, name, role, description, cv, projects_count, experience_years, passion_icon) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       [
-        'SALUT, JE SUIS',
-        'KADMIEL',
-        'DÉVELOPPEUR FULL STACK',
-        "Étudiant en SNO et développeur Full Stack web & mobile, je crée des applications modernes alliant performance, sécurité et expérience utilisateur. Disponible pour rejoindre une équipe ambitieuse en alternance, stage ou CDI.",
+        "RECHERCHE D'ALTERNANCE",
+        'KADMIEL TOGNON',
+        'BTS SIO SLAM · DÉVELOPPEMENT WEB & MOBILE',
+        "Je recherche une alternance en BTS SIO, option SLAM, pour la rentrée de septembre 2027. Titulaire d'un Certificat de spécialisation Services numériques aux organisations, je développe des applications web et mobiles avec Angular, Node.js et Flutter.",
         '/uploads/cv-kadmiel-tognon.pdf',
         '8',
-        '3',
-        '∞',
+        'CS SNO',
+        'BTS SIO',
       ]
     );
 
@@ -455,15 +451,14 @@ const seed = async () => {
     await db.execute(
       'INSERT INTO availability (badge_text, headline, description, tags, primary_cta_text, primary_cta_type, secondary_cta_text, secondary_cta_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       [
-        'Disponible dès maintenant',
-        "Je recherche une alternance, un stage ou un poste en développement Full Stack",
-        "Étudiant en Certificat de Spécialisation SNO au Mans et développeur Full Stack (3 ans d'expérience cumulée au Bénin et en France), je souhaite rejoindre une équipe motivée pour continuer à monter en compétences sur des projets concrets et impactants.",
+        'Recherche active · Rentrée de septembre 2027',
+        "Je recherche une alternance BTS SIO, option SLAM",
+        "Je recherche une entreprise pour préparer un BTS SIO, option SLAM, en alternance sur deux ans, à partir de septembre 2027. Déjà titulaire d'un Certificat de spécialisation Services numériques aux organisations, j'ai aussi plus d'un an d'expérience en entreprise comme développeur web et mobile. Je peux contribuer rapidement à vos projets Angular, Node.js et MySQL.",
         JSON.stringify([
-          { icon: 'fas fa-map-marker-alt', text: 'Le Mans ou remote France' },
-          { icon: 'fas fa-code',            text: 'Web & Mobile Full Stack' },
-          { icon: 'fas fa-bolt',            text: 'Disponible rapidement' },
-          { icon: 'fas fa-briefcase',       text: 'Alternance / Stage / CDI' },
-          { icon: 'fas fa-graduation-cap',  text: 'Ouvert à une formation universitaire' },
+          { icon: 'fa-solid fa-calendar-days', text: 'Rentrée de septembre 2027' },
+          { icon: 'fa-solid fa-graduation-cap', text: 'BTS SIO option SLAM, sur 2 ans' },
+          { icon: 'fa-solid fa-code', text: 'Angular, Node.js, MySQL, Flutter' },
+          { icon: 'fa-solid fa-location-dot', text: 'Le Mans, hybride ou télétravail' },
         ]),
         'Me contacter',
         'contact',

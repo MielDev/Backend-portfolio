@@ -1,9 +1,15 @@
 const Message = require('../models/Message');
+const { notifyNewMessage } = require('../utils/mailer');
 
 exports.sendMessage = async (req, res) => {
   try {
     const id = await Message.create(req.body);
     res.status(201).json({ success: true, data: { id, ...req.body } });
+
+    // Le message est déjà enregistré : un échec d'email ne doit pas gêner le visiteur.
+    notifyNewMessage(req.body).catch((err) => {
+      console.error(`[mail] Échec de la notification du message ${id} :`, err.message);
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
