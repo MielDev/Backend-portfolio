@@ -16,94 +16,40 @@ class Analytics {
     return Number(row?.count ?? row?.value ?? 0);
   }
 
+  // Uniquement ce qui sert aux statistiques de l'admin (pas d'IP ni de
+  // caractéristiques de l'appareil). Appelé seulement avec l'accord du visiteur.
   static async track(data) {
-    const {
-      event_type, page, path,
-      source, ip, referrer,
-      utm_source, utm_medium,
-      utm_campaign, utm_content,
-      utm_term,
-      country, device, user_agent,
-      language, timezone,
-      screen_width, screen_height,
-      session_id, consent_analytics,
-      ad_interests,
-      ad_click_source,
-      retargeting_eligible,
-      color_scheme,
-      device_memory,
-      hardware_concurrency
-    } = data;
+    const text = (value, max = 255) =>
+      typeof value === 'string' && value ? value.substring(0, max) : null;
 
     await db.execute(
       `INSERT INTO analytics (
-        event_type, page, path,
-        source, ip, referrer,
-        utm_source, utm_medium,
-        utm_campaign, utm_content,
-        utm_term,
-        country, device,
-        user_agent, language,
-        timezone,
-        screen_width,
-        screen_height, session_id,
-        consent_analytics,
-        ad_interests,
-        ad_click_source,
-        retargeting_eligible,
-        color_scheme,
-        device_memory,
-        hardware_concurrency,
-        visited_at
-      ) VALUES
-      (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-       ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-       ?, ?, ?, ?, ?, ?, NOW())`,
+        event_type, page, path, source, referrer,
+        utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+        country, device, user_agent, session_id,
+        consent_analytics, visited_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, NOW())`,
       [
-        event_type || 'pageview',
-        page || null,
-        path ? path.substring(0, 512) : null,
-        source || null,
-        ip || null,
-        referrer || null,
-        utm_source || null,
-        utm_medium || null,
-        utm_campaign || null,
-        utm_content || null,
-        utm_term || null,
-        country || null,
-        device || null,
-        user_agent || null,
-        language ? language.substring(0, 20) : null,
-        timezone || null,
-        screen_width || null,
-        screen_height || null,
-        session_id || null,
-        consent_analytics ? 1 : 0,
-        ad_interests ? JSON.stringify(ad_interests) : null,
-        ad_click_source || null,
-        retargeting_eligible ? 1 : 0,
-        color_scheme || null,
-        device_memory || null,
-        hardware_concurrency || null
+        text(data.event_type, 50) || 'pageview',
+        text(data.page),
+        text(data.path, 512),
+        text(data.source),
+        text(data.referrer, 512),
+        text(data.utm_source),
+        text(data.utm_medium),
+        text(data.utm_campaign),
+        text(data.utm_content),
+        text(data.utm_term),
+        text(data.country),
+        text(data.device, 50),
+        text(data.user_agent, 512),
+        text(data.session_id),
       ]
     );
+  }
 
-    if (session_id) {
-      await db.execute(
-        `INSERT INTO cookies_data
-        (session_id, ip, device, user_agent, language, country)
-         VALUES (?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE
-         ip = VALUES(ip),
-         device = VALUES(device),
-         user_agent = VALUES(user_agent),
-         language = VALUES(language),
-         country = VALUES(country),
-         last_active = NOW()`,
-        [session_id, ip, device, user_agent, language, country]
-      );
-    }
+  static async forget(sessionId) {
+    await db.execute('DELETE FROM analytics WHERE session_id = ?', [sessionId]);
   }
 
   static async getOverview(range = '30d') {
@@ -328,7 +274,7 @@ class Analytics {
     const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 100);
     const [rows] = await db.execute(`
       SELECT id, event_type, COALESCE(NULLIF(path, ''), '/') as path,
-      source, country, device, ip, session_id, visited_at
+      source, country, device, session_id, visited_at
       FROM analytics
       ORDER BY visited_at DESC
       LIMIT ${safeLimit}`);

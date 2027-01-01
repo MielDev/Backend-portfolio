@@ -11,7 +11,7 @@ exports.getPublishedPosts = async (req, res) => {
 
 exports.getPostBySlug = async (req, res) => {
   try {
-    const post = await BlogPost.getBySlug(req.params.slug);
+    const post = await BlogPost.getPublishedBySlug(req.params.slug);
     if (!post) return res.status(404).json({ success: false, message: 'Post not found' });
     res.json({ success: true, data: post });
   } catch (error) {

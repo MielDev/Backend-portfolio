@@ -8,6 +8,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const { globalLimiter } = require('./middleware/rateLimit');
 const db = require('./config/db');
+const { startRetention } = require('./utils/retention');
 
 const app = express();
 
@@ -122,7 +123,6 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/skills', require('./routes/skills'));
 app.use('/api/experiences', require('./routes/experiences'));
-app.use('/api/testimonials', require('./routes/testimonials'));
 app.use('/api/blog', require('./routes/blog'));
 app.use('/api/messages', require('./routes/messages'));
 app.use('/api/about', require('./routes/about'));
@@ -152,6 +152,7 @@ app.use((err, _req, res, _next) => {
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+  startRetention();
 });
 
 const shutdown = (signal) => {

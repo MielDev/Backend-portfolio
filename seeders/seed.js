@@ -206,6 +206,17 @@ const seed = async () => {
         project
       );
     }
+    // Projets phares : [titre (LIKE), besoin, rôle, résultat]
+    const caseStudies = [
+      ['%picerie Solidaire%App', ...["Permettre aux étudiants de réserver un créneau de passage et de payer en ligne, et à l'équipe de gérer les créneaux, les rendez-vous, les emails et les statistiques.", "Développeur full-stack pendant mon stage de cinq mois : application web, API et base de données. J'ai aussi accompagné les utilisateurs.", "L'application est en ligne. L'équipe gère tout depuis un seul espace d'administration."]],
+      ['Sion Radio TV', ...["Présenter la radio-télévision, ses programmes et ses articles, et permettre l'écoute en ligne.", "Développeur web et mobile chez EDS Télécom & Consulting : création du site.", "Le site est en ligne sur sionradiotv.com."]],
+    ];
+    for (const [title, context, myRole, outcome] of caseStudies) {
+      await db.execute(
+        'UPDATE projects SET featured = 1, context = ?, my_role = ?, outcome = ? WHERE title LIKE ?',
+        [context, myRole, outcome, title]
+      );
+    }
 
     // 5. Experiences — directement du CV
     console.log('Seeding: experiences...');
@@ -321,12 +332,6 @@ const seed = async () => {
       );
     }
 
-    // 6. Testimonials (placeholders à valider/supprimer)
-    console.log('Seeding: testimonials...');
-    await db.execute('DELETE FROM testimonials');
-    // On laisse vide volontairement — les vrais témoignages doivent venir de
-    // collaborateurs/anciens managers via le système de token testimonial.
-
     // 7. Blog posts (placeholders)
     console.log('Seeding: blog_posts...');
     await db.execute('DELETE FROM blog_posts');
@@ -396,9 +401,9 @@ const seed = async () => {
     await db.execute(
       'INSERT INTO hero (greeting, name, role, description, cv, projects_count, experience_years, passion_icon) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       [
-        "RECHERCHE D'ALTERNANCE",
+        "Disponible pour une alternance",
         'KADMIEL TOGNON',
-        'BTS SIO SLAM · DÉVELOPPEMENT WEB & MOBILE',
+        'Développeur web et mobile, candidat au BTS SIO SLAM',
         "Je recherche une alternance en BTS SIO, option SLAM, pour la rentrée de septembre 2027. Titulaire d'un Certificat de spécialisation Services numériques aux organisations, je développe des applications web et mobiles avec Angular, Node.js et Flutter.",
         '/uploads/cv-kadmiel-tognon.pdf',
         '8',

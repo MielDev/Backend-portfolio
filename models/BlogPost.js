@@ -14,8 +14,12 @@ class BlogPost {
     return rows.map((row) => ({ ...row, tags: parseArray(row.tags) }));
   }
 
-  static async getBySlug(slug) {
-    const [rows] = await db.execute('SELECT * FROM blog_posts WHERE slug = ?', [slug]);
+  /** Lecture publique : un brouillon ne doit jamais être renvoyé. */
+  static async getPublishedBySlug(slug) {
+    const [rows] = await db.execute(
+      'SELECT * FROM blog_posts WHERE slug = ? AND status = "published"',
+      [slug]
+    );
     if (rows[0]) rows[0].tags = parseArray(rows[0].tags);
     return rows[0];
   }

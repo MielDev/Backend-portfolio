@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS projects (
     github_url VARCHAR(255),
     demo_url VARCHAR(255),
     tags JSON,
+    featured BOOLEAN NOT NULL DEFAULT FALSE,
+    context TEXT,
+    my_role TEXT,
+    outcome TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -81,7 +85,7 @@ CREATE TABLE IF NOT EXISTS messages (
     email VARCHAR(255) NOT NULL,
     subject VARCHAR(255),
     content TEXT,
-    status ENUM('unread', 'read', 'archived') DEFAULT 'unread',
+    status ENUM('unread', 'read', 'archived', 'starred') DEFAULT 'unread',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

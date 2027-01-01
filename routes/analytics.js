@@ -6,6 +6,7 @@ const { analyticsLimiter } = require('../middleware/rateLimit');
 
 // Public route (auto-called from portfolio) — rate-limited per IP.
 router.post('/track', analyticsLimiter, analyticsController.track);
+router.post('/forget', analyticsLimiter, analyticsController.forget);
 
 // Protected routes
 router.get('/overview', auth, analyticsController.getOverview);

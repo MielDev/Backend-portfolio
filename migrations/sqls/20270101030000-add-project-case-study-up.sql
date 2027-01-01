@@ -1,0 +1,4 @@
+ALTER TABLE projects
+  ADD COLUMN context TEXT NULL,
+  ADD COLUMN my_role TEXT NULL,
+  ADD COLUMN outcome TEXT NULL;

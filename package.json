@@ -14,8 +14,7 @@
     "migrate:reset": "node scripts/db-migrate.js reset",
     "migrate:create": "node scripts/db-migrate.js create",
     "migrate:check": "node scripts/db-migrate.js check",
-    "migrate:baseline": "node scripts/migrate-baseline.js",
-    "analytics:backfill-countries": "node scripts/backfill-analytics-countries.js"
+    "migrate:baseline": "node scripts/migrate-baseline.js"
   },
   "keywords": [],
   "author": "",

@@ -4,7 +4,7 @@ const sanitizeHtml = require('sanitize-html');
  * Two presets:
  *
  *   STRICT  : strips ALL HTML — used for plain-text fields (name, email subject,
- *             message content, testimonial content, about bio, etc.).
+ *             message content, about bio, etc.).
  *             Prevents stored XSS even if the front-end ever renders the value
  *             with [innerHTML].
  *

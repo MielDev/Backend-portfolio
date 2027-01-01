@@ -1,6 +1,10 @@
 const db = require('../config/db');
 const { parseArray } = require('../utils/json');
 
+// Le formulaire envoie '1' ou '0' ; null = non précisé.
+const toFlag = (value) =>
+  value === undefined || value === null ? null : ['1', 'true'].includes(String(value)) ? 1 : 0;
+
 class Project {
   static async getAll() {
     const [rows] = await db.execute('SELECT * FROM projects ORDER BY created_at DESC');
@@ -14,9 +18,9 @@ class Project {
   }
 
   static async create(data) {
-    const { title, description, image, github_url, demo_url, tags, cat, status, year } = data;
+    const { title, description, image, github_url, demo_url, tags, cat, status, year, featured, context, my_role, outcome } = data;
     const [result] = await db.execute(
-      'INSERT INTO projects (title, description, image, github_url, demo_url, tags, cat, status, year) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO projects (title, description, image, github_url, demo_url, tags, cat, status, year, featured, context, my_role, outcome) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         title,
         description,
@@ -27,16 +31,20 @@ class Project {
         cat,
         status || 'live',
         year,
+        toFlag(featured) ?? 0,
+        context || null,
+        my_role || null,
+        outcome || null,
       ]
     );
     return result.insertId;
   }
 
   static async update(id, data) {
-    const { title, description, image, github_url, demo_url, tags, cat, status, year } = data;
+    const { title, description, image, github_url, demo_url, tags, cat, status, year, featured, context, my_role, outcome } = data;
 
     let query =
-      'UPDATE projects SET title = ?, description = ?, github_url = ?, demo_url = ?, tags = ?, cat = ?, status = ?, year = ?';
+      'UPDATE projects SET title = ?, description = ?, github_url = ?, demo_url = ?, tags = ?, cat = ?, status = ?, year = ?, featured = COALESCE(?, featured), context = COALESCE(?, context), my_role = COALESCE(?, my_role), outcome = COALESCE(?, outcome)';
     const params = [
       title,
       description,
@@ -46,6 +54,10 @@ class Project {
       cat,
       status,
       year,
+      toFlag(featured),
+      context ?? null,
+      my_role ?? null,
+      outcome ?? null,
     ];
 
     if (image) {

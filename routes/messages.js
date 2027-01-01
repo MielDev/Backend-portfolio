@@ -16,6 +16,11 @@ const messageValidation = [
   validate,
 ];
 
+const statusValidation = [
+  body('status').isIn(['unread', 'read', 'archived', 'starred']).withMessage('Invalid status'),
+  validate,
+];
+
 // Public route (Contact form) — sanitized + rate-limited
 router.post(
   '/',
@@ -27,7 +32,7 @@ router.post(
 
 // Protected routes
 router.get('/', auth, messageController.getAllMessages);
-router.put('/:id', auth, sanitizeFields({ strict: ['status'] }), messageController.updateMessageStatus);
+router.put('/:id', auth, sanitizeFields({ strict: ['status'] }), statusValidation, messageController.updateMessageStatus);
 router.delete('/:id', auth, messageController.deleteMessage);
 
 module.exports = router;

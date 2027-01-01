@@ -7,12 +7,30 @@ exports.track = async (req, res) => {
       req.body.consent_analytics === true ||
       req.body.consent_analytics === 1 ||
       req.body.consent_analytics === 'true';
-    const clientIp = getClientIp(req);
-    const ip = hasConsent ? clientIp : null;
-    const user_agent = hasConsent ? req.headers['user-agent'] : null;
-    const country = resolveCountry(req, clientIp, req.body.country);
-    await Analytics.track({ ...req.body, country, ip, user_agent });
+
+    // Sans accord du visiteur, rien n'est enregistré.
+    if (!hasConsent) {
+      return res.json({ success: true, tracked: false });
+    }
+
+    // L'IP sert seulement à déduire le pays : elle n'est jamais enregistrée.
+    const country = resolveCountry(req, getClientIp(req), req.body.country);
+    await Analytics.track({ ...req.body, country, user_agent: req.headers['user-agent'] });
     res.json({ success: true, message: 'Tracked successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// Retrait du consentement : efface les visites liées à l'identifiant du navigateur.
+exports.forget = async (req, res) => {
+  try {
+    const sessionId = req.body?.session_id;
+    if (typeof sessionId !== 'string' || !/^[a-f0-9]{32}$/.test(sessionId)) {
+      return res.status(400).json({ success: false, message: 'Invalid session id' });
+    }
+    await Analytics.forget(sessionId);
+    res.json({ success: true });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

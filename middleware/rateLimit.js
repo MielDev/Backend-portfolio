@@ -42,14 +42,7 @@ const analyticsLimiter = buildLimiter({
   message: 'Too many analytics events.',
 });
 
-// 4) Témoignages publics (création via token).
-const testimonialPublicLimiter = buildLimiter({
-  windowMs: 60 * 60 * 1000, // 1 h
-  max: 10,
-  message: 'Trop de tentatives. Réessayez plus tard.',
-});
-
-// 5) Global : filet de sécurité contre les abus généraux.
+// 4) Global : filet de sécurité contre les abus généraux.
 const globalLimiter = buildLimiter({
   windowMs: 15 * 60 * 1000, // 15 min
   max: 1000,
@@ -60,6 +53,5 @@ module.exports = {
   loginLimiter,
   contactLimiter,
   analyticsLimiter,
-  testimonialPublicLimiter,
   globalLimiter,
 };
